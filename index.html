@@ -19,15 +19,18 @@
 <script>
   const p = new URLSearchParams(location.search);
   const code = p.get('code'), err = p.get('error');
+  const LABEL = {all: '한남동 전체 매장', gugugu: '구구구', gyeongunsan: '경운산 한남점', meoritjip: '머릿집'};
+  const st = LABEL[p.get('state')] ? p.get('state') : 'all';
+  const copyText = code ? (st + ':' + code) : '';
   const box = document.getElementById('box');
   if (code) {
-    box.innerHTML = '<h1>동의 완료! 마지막 단계예요</h1>' +
+    box.innerHTML = '<p class="muted">' + LABEL[st] + ' 리포트 받기 등록</p><h1>동의 완료! 마지막 단계예요</h1>' +
       '<p>아래 버튼을 눌러 코드를 복사한 뒤, 이 링크를 보내준 분께 <b>카톡으로 바로 보내주세요.</b></p>' +
       '<div class="code" id="c"></div><button id="b">코드 복사하기</button>' +
       '<p class="muted">코드는 10분 안에 등록해야 해요. 시간이 지나면 링크를 다시 열어주세요.</p>';
-    document.getElementById('c').textContent = code;
+    document.getElementById('c').textContent = copyText;
     document.getElementById('b').onclick = async () => {
-      try { await navigator.clipboard.writeText(code); }
+      try { await navigator.clipboard.writeText(copyText); }
       catch (e) { const r = document.createRange(); r.selectNode(document.getElementById('c')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
       document.getElementById('b').textContent = '복사됐어요. 카톡에 붙여넣어 보내주세요';
     };
