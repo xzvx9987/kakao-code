@@ -23,7 +23,20 @@
   const st = LABEL[p.get('state')] ? p.get('state') : 'all';
   const copyText = code ? (st + ':' + code) : '';
   const box = document.getElementById('box');
-  if (code) {
+  const inv = p.get('invite');
+  if (inv && LABEL[inv]) {
+    const auth = 'https://kauth.kakao.com/oauth/authorize?client_id=3e322f6da6c73f6c1d71742a5e7338df&redirect_uri=' +
+      encodeURIComponent('https://xzvx9987.github.io/kakao-code/') + '&response_type=code&scope=talk_message&state=' + inv;
+    box.innerHTML = '<p class="muted">' + LABEL[inv] + ' 리포트 받기 등록</p>' +
+      '<h1>카톡으로 매일 리포트 받기</h1>' +
+      '<p>다음 화면에서 카카오 로그인 후 동의 화면이 나와요.</p>' +
+      '<div class="code" style="font-family:inherit;font-size:16px;line-height:1.6">' +
+      '<b style="color:#c00">꼭 체크해 주세요!</b><br>☑ <b>카카오톡 메시지 전송</b><br>' +
+      '<span class="muted">체크하지 않으면 리포트를 보낼 수 없어서 등록이 안 돼요.</span></div>' +
+      '<button id="go">확인했어요, 시작하기</button>' +
+      '<p class="muted">동의 후 나오는 노란 버튼으로 코드를 복사해서, 이 링크를 보내준 분께 카톡으로 보내주세요.</p>';
+    document.getElementById('go').onclick = () => { location.href = auth; };
+  } else if (code) {
     box.innerHTML = '<p class="muted">' + LABEL[st] + ' 리포트 받기 등록</p><h1>동의 완료! 마지막 단계예요</h1>' +
       '<p>아래 버튼을 눌러 코드를 복사한 뒤, 이 링크를 보내준 분께 <b>카톡으로 바로 보내주세요.</b></p>' +
       '<div class="code" id="c"></div><button id="b">코드 복사하기</button>' +
