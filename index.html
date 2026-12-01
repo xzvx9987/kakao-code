@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한남동 순위 리포트 등록</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin:0;padding:28px 20px;background:#fafafa;color:#222;line-height:1.5}
+  .card{max-width:480px;margin:0 auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  h1{font-size:20px;margin:0 0 12px}
+  .code{word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:15px;background:#f3f3f3;border-radius:10px;padding:14px;margin:14px 0}
+  button{width:100%;padding:16px;border:0;border-radius:12px;background:#FEE500;color:#191919;font-size:17px;font-weight:700}
+  .muted{color:#777;font-size:14px}
+  .err{color:#c00}
+</style>
+</head>
+<body>
+<div class="card" id="box"></div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code'), err = p.get('error');
+  const box = document.getElementById('box');
+  if (code) {
+    box.innerHTML = '<h1>동의 완료! 마지막 단계예요</h1>' +
+      '<p>아래 버튼을 눌러 코드를 복사한 뒤, 이 링크를 보내준 분께 <b>카톡으로 바로 보내주세요.</b></p>' +
+      '<div class="code" id="c"></div><button id="b">코드 복사하기</button>' +
+      '<p class="muted">코드는 10분 안에 등록해야 해요. 시간이 지나면 링크를 다시 열어주세요.</p>';
+    document.getElementById('c').textContent = code;
+    document.getElementById('b').onclick = async () => {
+      try { await navigator.clipboard.writeText(code); }
+      catch (e) { const r = document.createRange(); r.selectNode(document.getElementById('c')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+      document.getElementById('b').textContent = '복사됐어요. 카톡에 붙여넣어 보내주세요';
+    };
+  } else if (err) {
+    box.innerHTML = '<h1 class="err">동의가 완료되지 않았어요</h1><p>링크를 다시 열고 <b>카카오톡 메시지 전송</b>에 체크한 뒤 계속하기를 눌러주세요.</p>';
+  } else {
+    box.innerHTML = '<h1>한남동 순위 리포트</h1><p class="muted">받은 등록 링크로 들어와 주세요.</p>';
+  }
+</script>
+</body>
+</html>
