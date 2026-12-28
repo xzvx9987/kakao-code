@@ -19,7 +19,7 @@
 <script>
   const p = new URLSearchParams(location.search);
   const code = p.get('code'), err = p.get('error');
-  const LABEL = {all: '한남동 전체 매장', gugugu: '구구구', gyeongunsan: '경운산 한남점', meoritjip: '머릿집'};
+  const LABEL = {all: '한남동 전체 매장', gugugu: '구구구', gyeongunsan: '경운산 한남점', meoritjip: '머릿집', wicked: '위키드 맨즈헤어 한남점'};
   const st = LABEL[p.get('state')] ? p.get('state') : 'all';
   const copyText = code ? (st + ':' + code) : '';
   const box = document.getElementById('box');
